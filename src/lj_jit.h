@@ -103,6 +103,14 @@
 /* Note: FMA is not set by default. */
 
 /* -- JIT engine parameters ----------------------------------------------- */
+#if LJ_TARGET_PSP2
+/* Vita VM memory blocks are allocated in 1 MB units. */
+#define JIT_P_sizemcode_DEFAULT		1024
+#define JIT_P_maxmcode_DEFAULT		8192
+#else
+#define JIT_P_sizemcode_DEFAULT		64
+#define JIT_P_maxmcode_DEFAULT		2048
+#endif
 
 /* Optimization parameters and their defaults. Length is a char in octal! */
 #define JIT_PARAMDEF(_) \
@@ -123,9 +131,9 @@
   _(\011, recunroll,	2)	/* Min. unroll for true recursion. */ \
   \
   /* Size of each machine code area (in KBytes). */ \
-  _(\011, sizemcode,	64) \
+  _(\011, sizemcode,	JIT_P_sizemcode_DEFAULT) \
   /* Max. total size of all machine code areas (in KBytes). */ \
-  _(\010, maxmcode,	2048) \
+  _(\010, maxmcode,	JIT_P_maxmcode_DEFAULT) \
   /* End of list. */
 
 enum {

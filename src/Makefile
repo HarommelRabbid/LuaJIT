@@ -366,7 +366,9 @@ endif
 
 ifneq ($(HOST_SYS),$(TARGET_SYS))
   ifeq (PSP2,$(TARGET_SYS))
-    HOST_XCFLAGS+= -DLUAJIT_OS=LUAJIT_OS_PSP2 -DLUAJIT_USE_SYSMALLOC
+    # The Vita toolchain uses short enums, so buildvm must too, or the
+    # jit_State offsets baked into the interpreter are wrong.
+    HOST_XCFLAGS+= -fshort-enums -DLUAJIT_OS=LUAJIT_OS_PSP2 -DLUAJIT_USE_SYSMALLOC
   else
   ifeq (Windows,$(TARGET_SYS))
     HOST_XCFLAGS+= -malign-double -DLUAJIT_OS=LUAJIT_OS_WINDOWS

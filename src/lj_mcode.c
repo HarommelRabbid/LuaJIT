@@ -361,7 +361,10 @@ static void *mcode_alloc(jit_State *J, size_t sz)
     void *p = mcode_alloc_at(0, sz, MCPROT_GEN);
     if (mcode_inrange(J, (uintptr_t)p, sz))
       return p;  /* Success. */
-    if (p) mcode_free(p, sz);
+    if (p) {
+      mcode_free(p, sz);
+      mcode_vmdomain(J->mcprot);  /* Allocating opened the global VM domain. */
+    }
     goto fail;
   }
 #endif
